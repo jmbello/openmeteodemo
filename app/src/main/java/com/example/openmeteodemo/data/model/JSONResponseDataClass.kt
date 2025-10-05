@@ -11,7 +11,7 @@ data class WeatherResponse(
     @Json(name = "timezone_abbreviation") val timezoneAbbreviation: String,
     val elevation: Double,
     @Json(name = "current_weather") val currentWeather: CurrentWeather,
-    val hourly: HourlyData
+    val hourly: HourlyData? = null
 )
 
 data class CurrentWeather(
@@ -19,7 +19,8 @@ data class CurrentWeather(
     val windspeed: Double,
     val winddirection: Int,
     @Json(name = "is_day") val isDay: Int,
-    val time: String
+    val time: String,
+    val weathercode: Int
 )
 
 data class HourlyData(
